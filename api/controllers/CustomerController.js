@@ -125,7 +125,8 @@ module.exports = {
         }
 
         if (user_table) {
-            if (user_table.hashCode != otp)
+            // Sec1 - Fix for Observable Timing Discrepancy
+            if (crypto.timingSafeEqual(Buffer.from(user_table.hashCode), Buffer.from(otp)))
                 return res.unauthorized(Utils.jsonErr("INVALID_OTP"));
             else {
                 UserManager._generateToken(user_table, (token) => {
