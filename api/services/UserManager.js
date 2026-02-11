@@ -133,7 +133,7 @@ module.exports = {
             else
                 payload = { phone: user.emailOrPhone }
         } else {
-            payload = (user.userEmail) ? { email: user.userEmail } : { phone: user.userContactNumber }
+            payload = (user.userEmail) ? { userId: user.uuid } : { phone: user.userContactNumber }
         }
 
         const token = jwt.sign(payload,
